@@ -65,16 +65,20 @@ jobs:
           const root = path.resolve('www');
           const manifest = JSON.parse(fs.readFileSync(path.join(root, 'town/town-4.json'), 'utf8'));
           const missing = [];
+          let activeCount = 0;
           for (const [key, file] of Object.entries(manifest.files)) {
+            const group = file.group || key;
+            if (group.startsWith('full-')) continue;
+            activeCount++;
             const target = path.join(root, 'town', file.f);
             if (!fs.existsSync(target)) missing.push(target);
             else if (fs.statSync(target).size !== file.n) throw new Error('Wrong file size: ' + target);
           }
-          if (missing.length) throw new Error('Missing game assets:\\n' + missing.join('\\n'));
+          if (missing.length) throw new Error('Missing active mobile assets:\n' + missing.join('\n'));
           for (const dir of ['assets', 'town', 'look']) {
             if (!fs.existsSync(path.join(root, dir))) throw new Error('Missing bundled directory: ' + dir);
           }
-          console.log('Validated ' + Object.keys(manifest.files).length + ' manifest assets inside APK web bundle.');
+          console.log('Validated ' + activeCount + ' required mobile manifest assets inside APK web bundle.');
           NODE
           du -sh www
 
