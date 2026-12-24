@@ -20,3 +20,14 @@ The imported website bundle keeps the original town geometry, renderer, assets a
 - Output directory: repository root (`.`)
 
 Do not replace the supplied world geometry, scene assets, rendering engine, or original visual design with generated substitutes.
+
+ 
+## Character and animation upload
+
+The repository can import the seven unique rigged FBX animation exports plus the four PBR maps. Upload these four ZIP files to the repository root in one commit:
+- `character-assets-part-1.zip`
+- `character-assets-part-2.zip`
+- `character-assets-part-3.zip`
+- `character-assets-part-4.zip`
+
+Each ZIP is below GitHub's 25 MiB browser-upload limit. The `Import character model and animations` workflow validates every extracted file by SHA-256, writes the assets into `assets/character/`, removes the temporary ZIPs, and pushes a commit to `main`. Cloudflare Pages then deploys the new static assets. The FBX mesh/rig files are not replaced by procedural or generated models.
