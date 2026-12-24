@@ -10,7 +10,7 @@ The production site is served from the repository root:
 - World geometry, environment maps and scene data in `town/`
 - Surface and material textures in `look/`
 
-The import contains all 114 website files from the supplied export. Every file was SHA-256 verified against the prepared package before being committed. The only source adjustment is in `assets/load-DMmFriFw.js`: the startup tier selects the complete bundled half-resolution environment texture set, avoiding requests for the absent full-resolution set.
+The imported website bundle keeps the original town geometry, renderer, assets and gameplay/input logic. The cricket-game promotion has been removed from the welcome and pause screens, and startup now opens the game menu directly. A separate `assets/android-touch-ui.css` stylesheet improves touch target sizes, joystick and action-button sizing, settings spacing, and the center reticle without replacing game assets.
 
 ## Deployment
 

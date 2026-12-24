@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Mirror and verify the exact Kusabue static bundle from its permitted public origin."""
+"""Mirror and verify the Kusabue static bundle, then apply the small local UI patches."""
 from __future__ import annotations
 
 import hashlib
 import json
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -15,11 +16,60 @@ MANIFEST_PATH = ROOT / "sync-manifest.json"
 BASE_URL = "https://sudofish.com/demos/kusabue/"
 USER_AGENT = "Mozilla/5.0 (compatible; KusabueSiteMirror/1.0; +https://github.com/developwithAhsan/Doraemon-World-Game)"
 
-# The supplied fixed bundle contains the complete half-resolution atlas, not the full
-# atlas set. Apply the same one-string compatibility adjustment to the live export.
+# The supplied export contains the complete half-resolution texture atlas.
 LOAD_PATCH_FROM = b"c=n===`low`||n===`medium`||j()<4096?`half`:`full`"
 LOAD_PATCH_TO = b"c=`half`"
 LOAD_FILE = "assets/load-DMmFriFw.js"
+INDEX_FILE = "index.html"
+ENTRY_FILE = "assets/index-GTq6tbz0.js"
+
+
+def apply_android_ui(path: str, data: bytes) -> bytes:
+    if path == INDEX_FILE:
+        text = data.decode("utf-8")
+
+        def remove_between(source: str, start_marker: str, end_marker: str) -> str:
+            start = source.find(start_marker)
+            end = source.find(end_marker, start)
+            if start < 0 or end < 0 or end <= start:
+                raise RuntimeError(f"Could not find expected HTML section: {start_marker}")
+            return source[:start] + source[end:]
+
+        text = remove_between(text, "<!-- the welcome popup", "<!-- then, on iPhones")
+        text = remove_between(text, "<!-- then, on iPhones", "<!-- start screen -->")
+        text, count = re.subn(r'\s*<a class="dhoom"[\s\S]*?</a>\s*', "\n", text, count=1)
+        if count != 1:
+            raise RuntimeError("Expected exactly one cricket promotion in the pause menu")
+
+        old_help = "<div><dt>Left thumb</dt><dd>Walk. Push far to run</dd></div><div><dt>Right thumb</dt><dd>Drag to look</dd></div>"
+        new_help = "<div><dt>Left thumb</dt><dd>Virtual joystick · push farther to run</dd></div><div><dt>Right thumb</dt><dd>Drag anywhere on the right side to look</dd></div>"
+        if old_help not in text:
+            raise RuntimeError("Touch control help text did not match the expected source")
+        text = text.replace(old_help, new_help, 1)
+
+        old_css = '<link rel="stylesheet" crossorigin href="./assets/index-CzzkaH8n.css">'
+        new_css = old_css + '\n  <link rel="stylesheet" crossorigin href="./assets/android-touch-ui.css">'
+        if old_css not in text:
+            raise RuntimeError("Base stylesheet link not found")
+        text = text.replace(old_css, new_css, 1)
+
+        if re.search(r"dhoom|cricket", text, flags=re.IGNORECASE):
+            raise RuntimeError("Cricket promotion markup remains after cleanup")
+        return text.encode("utf-8")
+
+    if path == ENTRY_FILE:
+        marker = b"})();var r="
+        loader = b"var O=`modulepreload`"
+        prefix_end = data.find(marker)
+        loader_start = data.find(loader)
+        if prefix_end < 0 or loader_start <= prefix_end:
+            raise RuntimeError("Could not isolate the original promotion bootstrap")
+        patched = data[:prefix_end + len(b"})();")] + b"\n" + data[loader_start:]
+        if re.search(rb"dhoom|welcome|needs", patched, flags=re.IGNORECASE):
+            raise RuntimeError("Promotion/bootstrap references remain in the entry module")
+        return patched
+
+    return data
 
 
 def download(url: str) -> bytes:
@@ -47,8 +97,8 @@ def download(url: str) -> bytes:
 
 def main() -> int:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    if len(manifest) != 114:
-        raise RuntimeError(f"Expected 114 website files in manifest, found {len(manifest)}")
+    if len(manifest) != 111:
+        raise RuntimeError(f"Expected 111 website files in manifest, found {len(manifest)}")
 
     verified = 0
     total_bytes = 0
@@ -69,6 +119,7 @@ def main() -> int:
                 )
             data = data.replace(LOAD_PATCH_FROM, LOAD_PATCH_TO, 1)
 
+        data = apply_android_ui(relative.as_posix(), data)
         actual_sha = hashlib.sha256(data).hexdigest()
         expected_sha = item["sha256"]
         if actual_sha != expected_sha:
@@ -81,7 +132,7 @@ def main() -> int:
         destination.write_bytes(data)
         verified += 1
         total_bytes += len(data)
-        print(f"Verified {verified:03d}/114  {relative}  ({len(data)} bytes)")
+        print(f"Verified {verified:03d}/111  {relative}  ({len(data)} bytes)")
 
     print(f"SUCCESS: verified and wrote all {verified} website files ({total_bytes:,} bytes).")
     return 0
