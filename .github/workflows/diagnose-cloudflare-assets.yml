@@ -1,0 +1,23 @@
+name: Diagnose Cloudflare game assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/diagnose-cloudflare-assets.py"
+      - ".github/workflows/diagnose-cloudflare-assets.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Request production game assets
+        run: python tools/diagnose-cloudflare-assets.py
