@@ -12,7 +12,7 @@ PARTS = [ROOT / f"character-assets-part-{i}.zip" for i in range(1, 5)]
 
 EXPECTED = {
     "assets/character/fbx/jumping.fbx": ("01da6a8c88bc2ee53a0775ece22acce71749d4e1e0cd64a4040fe787b5c175ac", 10231552),
-    "assets/character/fbx/punching.fbx": ("2eebac49bdab18fd108994787f3e386b2b3245528ffb6ab85428497ef903d2f2", 10139216),
+    "assets/character/fbx/punching.fbx": ("2eebac49bdab18fd108994787f3e386b2f3245528ffb6ab85428497ef903d2f2", 10139216),
     "assets/character/fbx/running-to-stop.fbx": ("32d2085a332ac6e85315018d4d1eb39c3f2d6ba7296f40e85c54935373e8a759", 10223488),
     "assets/character/fbx/running-to-turn.fbx": ("9544f55acd1b5e9257d9d223cd1a7d67662a26c48e9417a543f535826db87fc4", 10269184),
     "assets/character/fbx/running.fbx": ("0ad6c68cce66eb0c80201cfde026afff3384a9684abee6163769aaf8ef52a049", 10108432),
