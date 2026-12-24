@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1c4f8f">
+  <title>Kusabue – Device Diagnostic</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1420;--panel:#142335;--line:#30465d;--ink:#f3f7fc;--muted:#a9bbce;--good:#53d69a;--warn:#ffc76b;--bad:#ff7d7d;--blue:#65b7ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(80% 55% at 50% 0%,#193858 0%,var(--bg) 72%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(760px,calc(100% - 28px));margin:32px auto 60px}.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(28px,6vw,42px);line-height:1.08;margin:9px 0 12px}p{color:var(--muted);margin:8px 0 0}
+    .card{background:linear-gradient(180deg,#172a3d,#111f2e);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 12px 28px #0003}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:12px}.name{font-size:17px;font-weight:800}.status{font-size:12px;font-weight:800;border-radius:30px;padding:5px 10px;background:#ffffff12;color:var(--muted);white-space:nowrap}.ok{color:var(--good);background:#53d69a18}.warn{color:var(--warn);background:#ffc76b18}.bad{color:var(--bad);background:#ff7d7d18}
+    .detail{font-size:14px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}.bar{height:9px;background:#07111c;border-radius:99px;overflow:hidden;margin-top:11px}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#3a91ef,#53d69a);transition:width .12s}
+    button{border:0;border-radius:12px;background:#2188df;color:#fff;font:800 15px system-ui;padding:14px 17px;cursor:pointer;min-height:50px}button.secondary{background:#ffffff14;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:wait}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.small{font-size:12px;color:var(--muted)}.summary{border-left:3px solid var(--blue);padding:10px 13px;background:#65b7ff12;border-radius:8px;margin-top:16px}
+    code{color:#b7d9ff}a{color:#8ccaff}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Kusabue 3D · Troubleshooting</div>
+  <h1>Device and connection check</h1>
+  <p>This page checks the same hosting connection and browser graphics APIs used by the game. It does not change your game or save anything.</p>
+
+  <section class="card">
+    <div class="head"><div class="name">1. Browser and device</div><span class="status" id="device-status">Checking</span></div>
+    <div class="detail" id="device-detail">Reading browser capabilities…</div>
+  </section>
+
+  <section class="card">
+    <div class="head"><div class="name">2. WebGL 2 graphics</div><span class="status" id="webgl-status">Not tested</span></div>
+    <div class="detail" id="webgl-detail">Checking whether Chrome can create a WebGL 2 graphics context.</div>
+  </section>
+
+  <section class="card">
+    <div class="head"><div class="name">3. WebGPU graphics</div><span class="status" id="webgpu-status">Not tested</span></div>
+    <div class="detail" id="webgpu-detail">Checking whether a WebGPU adapter is available.</div>
+  </section>
+
+  <section class="card">
+    <div class="head"><div class="name">4. Cloudflare manifest</div><span class="status" id="manifest-status">Not tested</span></div>
+    <div class="detail" id="manifest-detail">Checking the game’s town manifest.</div>
+  </section>
+
+  <section class="card">
+    <div class="head"><div class="name">5. Large town geometry download</div><span class="status" id="network-status">Not tested</span></div>
+    <div class="detail" id="network-detail">This measures your device’s real connection to the 7.4 MB geometry file.</div>
+    <div class="bar"><i id="network-bar"></i></div>
+  </section>
+
+  <div class="summary" id="summary">Press <b>Run diagnostics</b>. Keep this page open until the tests finish.</div>
+  <div class="actions">
+    <button id="run">Run diagnostics</button>
+    <button class="secondary" id="copy" disabled>Copy results</button>
+    <button class="secondary" onclick="location.href='/?webgl&tier=low'">Open low-graphics game</button>
+  </div>
+  <p class="small">When the test finishes, send the results text or a screenshot. The browser name and basic graphics capabilities are included to help identify the exact blocker.</p>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const results = [];
+  const set = (id, state, detail) => {
+    $(id+'-status').textContent = state;
+    $(id+'-status').className = 'status '+(state==='PASS'?'ok':state==='FAIL'?'bad':state==='SLOW'?'warn':'');
+    $(id+'-detail').textContent = detail;
+    results.push(id.toUpperCase()+': '+state+' — '+detail);
+  };
+  const timeout = (promise, ms, label) => Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error(label+' timed out after '+ms+' ms')), ms))
+  ]);
+  const run = async () => {
+    $('run').disabled = true;
+    $('copy').disabled = true;
+    results.length = 0;
+    $('summary').textContent = 'Running diagnostics…';
+
+    const c = navigator.connection;
+    set('device','PASS',
+      'Browser: '+navigator.userAgent+'\nOnline: '+navigator.onLine+
+      '\nNetwork estimate: '+(c ? (c.effectiveType||'unknown')+', downlink '+(c.downlink??'?')+' Mbps, RTT '+(c.rtt??'?')+' ms' : 'not exposed by this browser')+
+      '\nScreen: '+screen.width+' × '+screen.height+'\nHardware threads: '+(navigator.hardwareConcurrency||'unknown'));
+
+    try {
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl2',{failIfMajorPerformanceCaveat:false});
+      if (!gl) throw new Error('Chrome could not create a WebGL 2 context. Check chrome://gpu and hardware acceleration.');
+      const version = gl.getParameter(gl.VERSION);
+      const rendererExt = gl.getExtension('WEBGL_debug_renderer_info');
+      const renderer = rendererExt ? gl.getParameter(rendererExt.UNMASKED_RENDERER_WEBGL) : 'renderer name hidden';
+      set('webgl','PASS',version+'\nRenderer: '+renderer);
+      const lose = gl.getExtension('WEBGL_lose_context'); lose && lose.loseContext();
+    } catch(e) { set('webgl','FAIL',e.message); }
+
+    try {
+      if (!navigator.gpu) throw new Error('navigator.gpu is unavailable in this browser.');
+      const adapter = await timeout(navigator.gpu.requestAdapter({powerPreference:'high-performance'}),7000,'WebGPU adapter request');
+      if (!adapter) throw new Error('Browser exposes WebGPU, but no compatible GPU adapter was returned.');
+      const info = adapter.info || {};
+      set('webgpu','PASS','WebGPU adapter available. '+[info.vendor,info.architecture,info.device,info.description].filter(Boolean).join(' · '));
+    } catch(e) { set('webgpu','FAIL',e.message); }
+
+    try {
+      const t = performance.now();
+      const r = await timeout(fetch('./town/town-4.json?diag='+Date.now(),{cache:'no-store'}),15000,'Town manifest request');
+      if (!r.ok) throw new Error('HTTP '+r.status);
+      const raw = await r.text();
+      const manifest = JSON.parse(raw);
+      set('manifest','PASS','HTTP '+r.status+' · '+raw.length.toLocaleString()+' characters · '+((performance.now()-t)/1000).toFixed(2)+' s · '+Object.keys(manifest.files||{}).length+' asset entries');
+    } catch(e) { set('manifest','FAIL',e.message); }
+
+    try {
+      const t = performance.now();
+      const r = await timeout(fetch('./town/geo-6a3bf605.json?diag='+Date.now(),{cache:'no-store'}),90000,'Geometry download');
+      if (!r.ok) throw new Error('HTTP '+r.status);
+      const reader = r.body.getReader();
+      let bytes = 0;
+      const total = Number(r.headers.get('content-length')) || 7466502;
+      while(true) {
+        const {done,value} = await reader.read();
+        if(done) break;
+        bytes += value.byteLength;
+        $('network-bar').style.width = Math.min(100,bytes/total*100).toFixed(1)+'%';
+        $('network-detail').textContent=(bytes/1048576).toFixed(2)+' / '+(total/1048576).toFixed(2)+' MB · '+(bytes/Math.max(.001,(performance.now()-t)/1000)/1048576).toFixed(2)+' MB/s';
+      }
+      const seconds=(performance.now()-t)/1000;
+      const speed=bytes/Math.max(.001,seconds)/1048576;
+      set('network',speed<0.25?'SLOW':'PASS',bytes.toLocaleString()+' bytes in '+seconds.toFixed(2)+' s · '+speed.toFixed(2)+' MB/s');
+      $('network-bar').style.width='100%';
+    } catch(e) { set('network','FAIL',e.message); }
+
+    const fails=results.filter(x=>x.includes(': FAIL'));
+    const slows=results.filter(x=>x.includes(': SLOW'));
+    $('summary').textContent=fails.length?'Diagnostic found '+fails.length+' failing test(s). Copy the results and send them here.':slows.length?'The connection is unusually slow. Copy the results and send them here.':'Hosting files and browser graphics checks passed. If the game still stalls, send these results so we can isolate its renderer startup.';
+    $('copy').disabled = false;
+    $('run').disabled = false;
+  };
+  $('run').addEventListener('click',run);
+  $('copy').addEventListener('click',async()=>{
+    const report=results.join('\n\n');
+    try { await navigator.clipboard.writeText(report); $('copy').textContent='Copied'; }
+    catch { $('summary').textContent=report; }
+  });
+})();
+</script>
+</body>
+</html>
