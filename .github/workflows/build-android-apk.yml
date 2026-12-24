@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -98,7 +98,9 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           echo "APK_SIZE_BYTES=$(stat -c%s "$APK")" >> "$GITHUB_ENV"
-          unzip -l "$APK" | grep -E 'assets/public/(index.html|town/town-4.json|assets/index-GTq6tbz0.js)' 
+          unzip -t "$APK"
+          unzip -l "$APK" | grep -E 'assets/public/(index.html|town/town-4.json|assets/index-GTq6tbz0.js)'
+          cp "$APK" Kusabue-3D.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -107,3 +109,19 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish direct APK download on GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: kusabue-android-v1.0.0
+          name: Kusabue 3D Android v1.0.0
+          target_commitish: ${{ github.sha }}
+          body: |
+            Installable Kusabue 3D Android APK.
+            
+            The APK includes the game's local mobile world assets, textures, rendering libraries and web runtime. It does not require the first-launch world asset download.
+            
+            Build: ${{ github.sha }}
+          files: Kusabue-3D.apk
+          fail_on_unmatched_files: true
+          make_latest: true
