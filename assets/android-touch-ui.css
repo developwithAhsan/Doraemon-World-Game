@@ -1,0 +1,51 @@
+/* Android landscape touch HUD and settings polish. Does not alter game input or scene logic. */
+#dot{width:3px;height:3px;margin:-1.5px;box-shadow:0 0 0 1px #ffffffdc}
+body.touch{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body.touch #hud,body.touch #map,body.touch #pause,body.touch #controls{-webkit-user-select:none;user-select:none}
+body.touch #top{gap:7px;padding:7px;border:1px solid #ffffff35;border-radius:18px;background:#071827c9;box-shadow:0 8px 24px #06111d45;backdrop-filter:blur(10px)}
+body.touch #top button{min-width:54px;min-height:54px;padding:10px;border:1px solid #ffffff22;border-radius:14px;color:#fff;background:#ffffff12;touch-action:manipulation}
+body.touch #top button:active{background:#238dd8;transform:scale(.96)}
+body.touch #top svg{width:25px;height:25px}
+body.touch #mini{width:104px;height:104px;border:3px solid #ffffffd9;border-radius:16px;box-shadow:0 7px 22px #06111d55}
+body.touch .thumb{width:84px;height:84px;min-width:84px;min-height:84px;padding:8px;border:2px solid #ffffffed;border-radius:50%;color:#fff;background:linear-gradient(145deg,#218bd9ee,#14518de8);box-shadow:0 7px 18px #06111d66,inset 0 1px 0 #ffffff55;font:800 16px/1 var(--round);touch-action:none}
+body.touch .thumb:active,body.touch .thumb.on{color:#fff;background:linear-gradient(145deg,#319feeff,#1268b7f2);transform:scale(.95)}
+body.touch #run{right:calc(116px + var(--sr));bottom:calc(18px + var(--sb))}
+body.touch #jump{right:calc(18px + var(--sr));bottom:calc(112px + var(--sb));background:linear-gradient(145deg,#ed8b48f2,#bd3d36ef)}
+body.touch.lefty #run{right:auto;left:calc(116px + var(--sl))}
+body.touch.lefty #jump{right:auto;left:calc(18px + var(--sl))}
+#rest,#stick{width:152px;height:152px;margin:-76px}
+#stick i{width:68px;height:68px;margin:-34px;border:2px solid #ffffffd9;background:#ffffffc9;box-shadow:0 5px 14px #06111d55}
+body.touch .menu .two{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.touch .menu .two button{min-height:54px;border:1px solid #ffffff75;border-radius:14px;background:#ffffffd9;font-weight:800}
+body.touch .menu .btn,body.touch .btn,body.touch #go,body.touch .photobar .btn{min-height:58px;border-radius:15px;padding:14px 18px;font-size:16px;font-weight:800;touch-action:manipulation}
+body.touch .seg button,body.touch #quality button{min-height:52px;border-radius:13px;padding:12px 14px;font-size:15px;touch-action:manipulation}
+body.touch #pause .box,body.touch #controls .box{width:min(780px,calc(100vw - 28px - var(--sl) - var(--sr)));max-height:calc(100dvh - var(--st) - var(--sb) - 24px);padding:22px clamp(18px,3vw,28px);border:1px solid #ffffffa8;border-radius:22px;box-shadow:0 20px 60px #06111d66}
+body.touch #pause .head,body.touch #controls .head{align-items:center;gap:12px;margin-bottom:16px}
+body.touch #pause .head h2,body.touch #controls .head h2{font-size:25px}
+body.touch .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-bottom:16px}
+body.touch .cols>div{min-width:0}
+body.touch .lab{margin-bottom:8px;font-size:14px;font-weight:800}
+body.touch .row,body.touch .row:has(output){grid-template-columns:minmax(108px,36%) minmax(0,1fr) 2.6em!important;gap:10px;min-height:50px!important;font-size:15px}
+body.touch .row:not(:has(output)){grid-template-columns:minmax(108px,36%) minmax(0,1fr)!important}
+body.touch input[type=range]{height:46px;min-width:0;touch-action:pan-y}
+body.touch input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px}
+body.touch input[type=range]::-moz-range-thumb{width:28px;height:28px}
+body.touch .checks{gap:10px 18px}
+body.touch .checks label{min-height:46px;gap:10px;font-size:14px;font-weight:700}
+body.touch .checks i{width:48px;height:28px}
+body.touch .checks i:after{width:22px;height:22px;top:3px;left:3px}
+body.touch .checks input:checked+i:after{transform:translate(20px)}
+body.touch .x{width:48px;height:48px;margin:-4px;border-radius:14px;font-size:30px}
+body.touch .keys-list{gap:0 20px;margin-bottom:16px}
+body.touch .keys-list div{min-height:50px;gap:10px;padding:11px 2px}
+body.touch #places button{min-height:50px;border-radius:12px;padding:9px 12px}
+body.touch #found,body.touch .side h2{font-size:20px}
+body.touch #where{border:1px solid #ffffff4a;border-radius:13px;padding:9px 13px;background:#ffffffed;box-shadow:0 5px 16px #06111d30}
+body.touch #card{border-radius:16px;padding:10px 20px;box-shadow:0 7px 22px #06111d35}
+@media (orientation:landscape) and (pointer:coarse) and (height<=520px){
+ body.touch #pause .box,body.touch #controls .box{max-height:calc(100dvh - var(--st) - var(--sb) - 16px);padding:15px 20px}
+ body.touch .cols{gap:8px 16px;margin-bottom:10px}
+ body.touch .row,body.touch .row:has(output){min-height:44px!important}
+ body.touch .keys-list{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){body.touch .thumb,body.touch #top button{transition:none}}
