@@ -1,0 +1,223 @@
+{
+ "size": 1024,
+ "layers": {
+  "render": {
+   "file": "render.webp",
+   "key": "9ac68cb4",
+   "small": "small/render.webp"
+  },
+  "render_stained": {
+   "file": "render_stained.webp",
+   "key": "85c86ad9",
+   "small": "small/render_stained.webp"
+  },
+  "concrete": {
+   "file": "concrete.webp",
+   "key": "dc4f227d",
+   "small": "small/concrete.webp"
+  },
+  "concrete_panel": {
+   "file": "concrete_panel.webp",
+   "key": "fe5bf298",
+   "small": "small/concrete_panel.webp"
+  },
+  "block": {
+   "file": "block.webp",
+   "key": "f694ffab",
+   "small": "small/block.webp"
+  },
+  "block_big": {
+   "file": "block_big.webp",
+   "key": "d927a372",
+   "small": "small/block_big.webp"
+  },
+  "block_offset": {
+   "file": "block_offset.webp",
+   "key": "ecd6ec96",
+   "small": "small/block_offset.webp"
+  },
+  "brick": {
+   "file": "brick.webp",
+   "key": "633e06f",
+   "small": "small/brick.webp"
+  },
+  "crazy": {
+   "file": "crazy.webp",
+   "key": "e6c75f36",
+   "small": "small/crazy.webp"
+  },
+  "rubble": {
+   "file": "rubble.webp",
+   "key": "f011b500",
+   "small": "small/rubble.webp"
+  },
+  "stone": {
+   "file": "stone.webp",
+   "key": "7bd915e1",
+   "small": "small/stone.webp"
+  },
+  "boards_v": {
+   "file": "boards_v.webp",
+   "key": "b31c6d71",
+   "small": "small/boards_v.webp"
+  },
+  "boards_h": {
+   "file": "boards_h.webp",
+   "key": "52256c99",
+   "small": "small/boards_h.webp"
+  },
+  "planks": {
+   "file": "planks.webp",
+   "key": "3e1e4501",
+   "small": "small/planks.webp"
+  },
+  "timber": {
+   "file": "timber.webp",
+   "key": "1625e376",
+   "small": "small/timber.webp"
+  },
+  "roof_metal": {
+   "file": "roof_metal.webp",
+   "key": "6cf0f5f5",
+   "small": "small/roof_metal.webp"
+  },
+  "roof_tile": {
+   "file": "roof_tile.webp",
+   "key": "d0eaf93d",
+   "small": "small/roof_tile.webp"
+  },
+  "roof_flat_tile": {
+   "file": "roof_flat_tile.webp",
+   "key": "985403c1",
+   "small": "small/roof_flat_tile.webp"
+  },
+  "metal": {
+   "file": "metal.webp",
+   "key": "a32357c3",
+   "small": "small/metal.webp"
+  },
+  "corrugated": {
+   "file": "corrugated.webp",
+   "key": "3409b25f",
+   "small": "small/corrugated.webp"
+  },
+  "rust": {
+   "file": "rust.webp",
+   "key": "6622612e",
+   "small": "small/rust.webp"
+  },
+  "mosaic": {
+   "file": "mosaic.webp",
+   "key": "194b0293",
+   "small": "small/mosaic.webp"
+  },
+  "awning": {
+   "file": "awning.webp",
+   "key": "5e6b7b56",
+   "small": "small/awning.webp"
+  },
+  "earth": {
+   "file": "earth.webp",
+   "key": "4ade3bfb",
+   "small": "small/earth.webp"
+  },
+  "sand": {
+   "file": "sand.webp",
+   "key": "5992d228",
+   "small": "small/sand.webp"
+  },
+  "lane": {
+   "file": "lane.webp",
+   "key": "211a11b0",
+   "small": "small/lane.webp"
+  },
+  "asphalt": {
+   "file": "asphalt.webp",
+   "key": "533ae3d0",
+   "small": "small/asphalt.webp"
+  },
+  "gravel": {
+   "file": "gravel.webp",
+   "key": "bdaf84dc",
+   "small": "small/gravel.webp"
+  },
+  "grass": {
+   "file": "grass.webp",
+   "key": "3323ec41",
+   "small": "small/grass.webp"
+  },
+  "soil": {
+   "file": "soil.webp",
+   "key": "eabbf15",
+   "small": "small/soil.webp"
+  },
+  "hedge": {
+   "file": "hedge.webp",
+   "key": "36bdcb54",
+   "small": "small/hedge.webp"
+  },
+  "bark": {
+   "file": "bark.webp",
+   "key": "656b0746",
+   "small": "small/bark.webp"
+  },
+  "glass": {
+   "file": "glass.webp",
+   "key": "3883ef87",
+   "small": "small/glass.webp"
+  },
+  "shoji": {
+   "file": "shoji.webp",
+   "key": "c422d2b5",
+   "small": "small/shoji.webp"
+  },
+  "dark": {
+   "file": "dark.webp",
+   "key": "44d949df",
+   "small": "small/dark.webp"
+  },
+  "manhole": {
+   "file": "manhole.webp",
+   "key": "7ff6fc2",
+   "small": "small/manhole.webp"
+  },
+  "pierced": {
+   "file": "pierced.webp",
+   "key": "5052691",
+   "small": "small/pierced.webp"
+  },
+  "tatami": {
+   "file": "tatami.webp",
+   "key": "de26c526",
+   "small": "small/tatami.webp"
+  },
+  "chainlink": {
+   "file": "chainlink.webp",
+   "key": "6411bd3",
+   "small": "small/chainlink.webp"
+  },
+  "lattice": {
+   "file": "lattice.webp",
+   "key": "27554b5",
+   "small": "small/lattice.webp"
+  },
+  "hoop": {
+   "file": "hoop.webp",
+   "key": "8c61c135",
+   "small": "small/hoop.webp"
+  },
+  "water": {
+   "file": "water.webp",
+   "key": "79de96f2",
+   "small": "small/water.webp"
+  },
+  "_wash": {
+   "file": "_wash.webp",
+   "key": "6bf964db"
+  },
+  "_paper": {
+   "file": "_paper.webp",
+   "key": "808d9f8f"
+  }
+ }
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1c4f8f">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Kusabue 草笛町: walk a Doraemon-inspired Japanese town in 3D</title>
+<meta name="description" content="Take a free 3D walk through Kusabue, a Japanese town inspired by Doraemon. Explore quiet lanes, the empty lot, a school and a shrine, right in your browser.">
+<!-- for search engines and shared links; the picture is made by tools/share.mjs. These addresses are only named here, the page never asks for them -->
+<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://sudofish.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="canonical" href="https://sudofish.com/demos/kusabue/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sudofish Labs"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://sudofish.com/demos/kusabue/">
+<meta property="og:title" content="Kusabue 草笛町: walk a Doraemon-inspired Japanese town in 3D">
+<meta property="og:description" content="A quiet Japanese town inspired by Doraemon, drawn like an anime background. Walk around it in your browser, in the morning, at sunset or at night.">
+<meta property="og:image" content="https://sudofish.com/demos/kusabue/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The empty lot of Kusabue under a big blue sky, with the words: Kusabue, your dream town">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sudofishlabs"><meta name="twitter:title" content="Kusabue 草笛町: walk a Doraemon-inspired Japanese town in 3D">
+<meta name="twitter:description" content="A quiet Japanese town inspired by Doraemon, drawn like an anime background. Walk around it in your browser, in the morning, at sunset or at night.">
+<meta name="twitter:image" content="https://sudofish.com/demos/kusabue/share.jpg"><meta name="twitter:image:alt" content="The empty lot of Kusabue under a big blue sky, with the words: Kusabue, your dream town">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"@id":"https://sudofish.com/demos/kusabue/#game","name":"Kusabue","alternateName":"草笛町","url":"https://sudofish.com/demos/kusabue/","image":"https://sudofish.com/demos/kusabue/share.jpg","description":"Take a free 3D walk through Kusabue, a Japanese town inspired by Doraemon. Explore quiet lanes, the empty lot, a school and a shrine, right in your browser.","genre":["Walking simulator","Exploration"],"playMode":"https://schema.org/SinglePlayer","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires WebGPU or WebGL 2: Chrome, Edge, Firefox or Safari on a computer, Chrome on an Android phone, or any browser on an iPhone","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://sudofish.com/#organization","name":"Sudofish Labs","url":"https://sudofish.com/"}}</script>
+<meta name="claude:search" content="A 3D walk through Kusabue, a fictional quiet Tokyo suburb of narrow lanes, block walls and tiled roofs. You explore on foot in first person, find 22 places such as the empty lot, the school, the shopping street, the shrine and the back hill, travel by map, switch between morning, sunset and night, and take pictures. It looks like a hand-painted anime background from the late Showa years. Other names: walking simulator, exploration game, open world, cozy game, Japanese town, WebGPU and three.js.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f8fe0'/%3E%3Cpath d='M5 17 16 8l11 9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 18h14v7H9z' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-GTq6tbz0.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/start-_qsSSzM4.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CzzkaH8n.css">
+</head>
+<body data-state="title" data-tod="morning">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 5-5 2v12l5-2 6 2 5-2V5l-5 2-6-2ZM9 5v12M15 7v12"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4V8Z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+  <symbol id="i-morning" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 17h18M6.5 20.5h11M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l1.8 1.8M19.4 9.6l-1.8 1.8"/></symbol>
+  <symbol id="i-night" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4ZM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="32" rx="4"/><path d="M6 30a18 14 0 0 0 14 13M6 30l-3 5M6 30l5.5 2.5"/></symbol>
+</defs></svg>
+
+<div id="stage"></div>
+<div id="fade" aria-hidden="true"></div>
+
+<!-- the welcome popup, once per visit, over everything (src/game/welcome.js) -->
+<div id="welcome" class="screen" role="dialog" aria-modal="true" aria-labelledby="wel-h" aria-describedby="wel-p"><div class="wel" tabindex="-1"><div class="wel-in">
+  <header class="wel-town"><img src="./assets/town-D8eZDvb7.webp" fetchpriority="high" width="1800" height="774" alt=""><h1 id="wel-h">Welcome to Kusabue</h1><p id="wel-p">Your dream town</p></header>
+  <section class="wel-dhoom" aria-label="Dhoom Cricket">
+    <div class="phone"><div class="loop"><img src="./assets/dhoom-DWxwf130.webp" width="1280" height="592" alt="Dhoom Cricket on a phone: a cartoon batter needs 3 runs off the last ball"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+    <div class="wel-say"><img src="./assets/dhoom-logo-B1YyB5Am.webp" width="960" height="688" alt="Dhoom Cricket"><p>Cartoon cricket with <span>last-ball</span> drama! Out now on Android, iPhone and iPad.</p><a class="wel-go" href="https://sudofish.com/linkto/dhoom-cricket?src=kusabue" target="_blank" rel="noopener">Get the game</a></div>
+  </section></div>
+  <div class="wel-line"><span>Psst, I made a cricket game too!</span></div>
+  <button class="wel-x" aria-label="Close and go to the town"><svg><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div>
+
+<!-- then, on iPhones (no fullscreen there; in Instagram, where the page never turns, the way to the wide view) and in Firefox on Android (welcome.js too) -->
+<div id="needs" class="screen scrim" role="alertdialog" aria-modal="true" aria-labelledby="needs-h" aria-describedby="needs-p" hidden><div class="panel box">
+  <button class="wel-x wide" aria-label="Close and play upright"><svg><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <b class="bang" aria-hidden="true">!</b><svg class="wide side" aria-hidden="true"><use href="#i-turn"/></svg><h2 id="needs-h"><span class="other">Kusabue needs Chrome</span><span class="ios">No fullscreen on <i>iPhone</i></span><span class="wide">Kusabue is best seen wide</span></h2>
+  <p id="needs-p"><span class="other">It doesn't work properly in <i>this browser</i> on phones yet. Please open this page in Chrome.</span><span class="ios"><i>iPhone</i> doesn't let this page go fullscreen. The rest of the game works fine.</span><span class="wide">Instagram keeps this page upright. For the wide view, tap <b>⋯</b> and open it in Safari, then turn your phone.</span></p>
+  <button class="btn pri"><span class="other">Continue anyway</span><span class="ios">Continue</span><span class="wide">Play upright here</span></button>
+</div></div>
+
+<!-- start screen -->
+<main id="title" class="screen">
+  <!-- until the town stands (loading.js): its picture gets its colours as the files come -->
+  <section id="loading" aria-label="Loading">
+    <div class="pic" aria-hidden="true"><img src="./assets/town-D8eZDvb7.webp" alt=""><img class="col" src="./assets/town-D8eZDvb7.webp" alt=""></div>
+    <div class="panel load">
+      <p class="big"><b id="loadtext" role="status">Loading the town</b><b id="loadpct">0%</b></p>
+      <div class="bar" role="progressbar" aria-label="Loading the town" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <p id="loadnum">Getting ready…</p>
+      <p class="tip"><span class="on">The first visit brings the whole town along. The next one is much faster.</span><span>Tap a building on the map, and the way there lights up.</span><span>Come back at sunset, and at night: the town looks different every time.</span><span>Every place you find stays on the map, and you can jump back to it.</span></p>
+      <p class="turn">Turn your phone sideways to play.</p>
+    </div>
+  </section>
+  <header class="ttl"><h1 lang="ja">草笛町</h1><p>Kusabue · a walk through town</p></header>
+  <section class="panel menu" aria-label="Main menu">
+    <button id="start" class="btn pri" disabled>Start exploring</button>
+    <p class="lab" id="tod-lab">Time of day</p>
+    <div class="seg tod" role="radiogroup" aria-labelledby="tod-lab"></div>
+    <div class="seg plain two"><button data-act="settings">Settings</button><button data-act="controls">Controls</button></div>
+    <claude-share></claude-share>
+  </section>
+  <div class="badge panel" id="badge" hidden></div>
+  <button class="round t-gear" data-act="settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+  <button class="round t-full" data-act="fullscreen" aria-label="Fullscreen"><svg><use href="#i-full"/></svg></button>
+</main>
+
+<!-- walking -->
+<div id="hud" class="screen" hidden>
+  <div id="touch" aria-hidden="true"><div id="rest"></div><div id="stick"><i></i></div></div>
+  <div id="card" class="panel" role="status" aria-live="polite"><b lang="ja"></b><span></span><em></em></div>
+  <div id="dot" aria-hidden="true"></div>
+  <div id="where" class="panel" aria-live="off"><b></b><span lang="ja"></span></div>
+  <button id="mini" class="panel" data-act="map" aria-label="Open the map"><canvas></canvas></button>
+  <div id="top" class="panel">
+    <div class="seg tod keys" role="radiogroup" aria-label="Time of day"></div>
+    <button data-act="cycle" class="m" aria-label="Change the time of day"><svg><use id="todicon" href="#i-morning"/></svg></button>
+    <button data-act="photo" class="d" title="Photo mode (P)">Photo</button>
+    <button data-act="map" class="m" aria-label="Map"><svg><use href="#i-map"/></svg></button>
+    <button data-act="mute" aria-label="Mute the sound" title="Sound (N)"><svg><use class="snd" href="#i-sound"/></svg></button>
+    <button data-act="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#i-full"/></svg></button>
+    <button data-act="pause" class="d" title="Menu (Esc)">Esc</button>
+    <button data-act="pause" class="m" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+  </div>
+  <p id="hint"><span class="drag"><kbd>Drag</kbd> look · </span><kbd>WASD</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · <kbd>M</kbd> map · <kbd>T</kbd> time · <kbd>P</kbd> photo · <kbd>Esc</kbd> menu</p>
+  <p id="relook">Click to look around</p>
+  <button id="run" class="round thumb" aria-label="Run" aria-pressed="false">Run</button>
+  <button id="jump" class="round thumb" aria-label="Jump">Jump</button>
+</div>
+
+<!-- full map -->
+<div id="map" class="screen scrim" role="dialog" aria-modal="true" aria-label="Map of Kusabue" hidden>
+  <div class="panel sheet"><canvas id="bigmap" aria-hidden="true"></canvas></div>
+  <div class="panel side">
+    <div class="head"><h2 id="found">Places found 0 / 22</h2><button class="x" data-act="close" aria-label="Close the map">×</button></div>
+    <ul id="places"></ul>
+    <p id="wayline" role="status"></p>
+    <button id="go" class="btn pri" disabled>Go to selected place</button>
+  </div>
+</div>
+
+<!-- pause, settings, controls -->
+<div id="pause" class="screen scrim" role="dialog" aria-modal="true" aria-labelledby="pause-h" hidden>
+  <div class="panel box">
+    <div class="head"><h2 id="pause-h">Paused</h2>
+      <a class="dhoom" data-act="dhoom" href="https://sudofish.com/linkto/dhoom-cricket?src=kusabue" target="_blank" rel="noopener"><img src="./assets/dhoom-logo-B1YyB5Am.webp" loading="lazy" width="960" height="688" alt="Dhoom Cricket"><span><b>I made a cricket game too!</b><small>On Android, iPhone and iPad</small></span><i>Get the game</i></a>
+      <button class="x" data-act="close" aria-label="Close">×</button></div>
+    <button class="btn pri" id="resume" data-act="resume">Resume</button>
+    <div class="cols">
+      <div><p class="lab" id="tod-lab2">Time of day</p><div class="seg tod" role="radiogroup" aria-labelledby="tod-lab2"></div></div>
+      <div><p class="lab" id="q-lab">Quality</p><div class="seg" id="quality" role="radiogroup" aria-labelledby="q-lab"></div></div>
+      <label class="row"><span>Look speed</span><input type="range" id="s-look" min="0.2" max="3" step="0.05"></label>
+      <label class="row"><span>Field of view</span><input type="range" id="s-fov" min="40" max="85" step="1"><output></output></label>
+      <label class="row touch-only"><span>Touch look speed</span><input type="range" id="s-tlook" min="0.3" max="3" step="0.05"></label>
+      <label class="row"><span>Sound</span><input type="range" id="s-vol" min="0" max="1" step="0.02"></label>
+      <div class="checks">
+        <label><input type="checkbox" id="s-inv"><i></i>Invert Y</label>
+        <label><input type="checkbox" id="s-bob"><i></i>Head bob</label>
+        <label class="touch-only"><input type="checkbox" id="s-left"><i></i>Left-handed</label>
+        <label><input type="checkbox" id="s-fps"><i></i>Show FPS</label>
+        <label title="Smoother still on a fast screen, but hungrier for battery"><input type="checkbox" id="s-uncap"><i></i>Uncap FPS</label>
+      </div>
+    </div>
+    <claude-share></claude-share>
+    <div class="seg plain two" id="pausefoot"><button data-act="controls">Controls</button><button data-act="title">Back to title</button></div>
+  </div>
+</div>
+<div id="controls" class="screen scrim" role="dialog" aria-modal="true" aria-labelledby="c-h" hidden>
+  <div class="panel box">
+    <div class="head"><h2 id="c-h">Controls</h2><button class="x" data-act="close" aria-label="Close">×</button></div>
+    <dl class="keys-list key-only">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dt><dd>Walk</dd></div><div><dt id="c-mouse">Mouse</dt><dd>Look around</dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>Run</dd></div><div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Map, waypoints, fast travel</dd></div><div><dt><kbd>T</kbd></dt><dd>Morning, sunset, night</dd></div>
+      <div><dt><kbd>P</kbd></dt><dd>Photo mode</dd></div><div><dt><kbd>F</kbd></dt><dd>Fullscreen</dd></div>
+      <div><dt><kbd>N</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Menu, and frees the mouse</dd></div>
+    </dl>
+    <dl class="keys-list touch-only">
+      <div><dt>Left thumb</dt><dd>Walk. Push far to run</dd></div><div><dt>Right thumb</dt><dd>Drag to look</dd></div>
+      <div><dt>Run, Jump</dt><dd>Bottom corner</dd></div><div><dt>Minimap</dt><dd>Tap for map, waypoints, fast travel</dd></div>
+    </dl>
+    <p class="about"><b>About Kusabue.</b> A free walk through a made-up Japanese town, inspired by the suburb in the Doraemon cartoon: narrow lanes and block walls, an empty lot with concrete pipes, a school, a shopping street, a railway station, a shrine and the hill behind the school. There are 22 places to find. A fan's work, not connected with the makers of Doraemon.</p>
+    <button class="btn pri" data-act="close">Done</button>
+  </div>
+</div>
+
+<!-- photo mode -->
+<div id="photo" class="screen" hidden>
+  <div class="panel photobar"><label class="row"><span>Field of view</span><input type="range" id="p-fov" min="12" max="100" step="1" aria-label="Field of view"><output></output></label>
+    <button class="btn pri" data-act="snap">Save picture</button><button class="btn" data-act="close">Done</button></div>
+  <p class="photohint key-only">Drag or move the mouse to aim · <kbd>WASD</kbd> fly · <kbd>Q</kbd><kbd>E</kbd> down and up · scroll to zoom · <kbd>Enter</kbd> save · <kbd>P</kbd> done</p>
+</div>
+
+<!-- a picture that can only be saved by hand -->
+<div id="shot" class="screen scrim" role="dialog" aria-modal="true" aria-labelledby="shot-h" hidden><div class="panel box"><img alt="Your picture of Kusabue"><p id="shot-h">Right-click or press and hold the picture to save it</p><button class="btn pri" data-act="unpicture">Done</button></div></div>
+
+<div id="rotate" class="screen" role="alertdialog" aria-label="Turn your phone sideways"><div><svg><use href="#i-turn"/></svg><h2>Turn your phone sideways</h2><p>The town is built for landscape.</p></div></div>
+<div id="toast" class="panel" role="status" aria-live="polite"></div>
+<div id="fps" aria-hidden="true" hidden></div>
+<div id="error" class="screen scrim" role="alert" hidden><div class="panel box"><h2>The town couldn't start</h2><p></p><button class="btn pri" onclick="location.reload()">Try again</button></div></div>
+<noscript><style>#welcome,#loading{display:none!important}</style><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff">Kusabue is a free 3D walk through a Japanese town inspired by Doraemon. It needs JavaScript to run.</p></noscript>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "69284b1bf94643d7ba774a97893cbd3d"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>
