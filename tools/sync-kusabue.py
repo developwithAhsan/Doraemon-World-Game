@@ -64,7 +64,12 @@ def apply_android_ui(path: str, data: bytes) -> bytes:
         loader_start = data.find(loader)
         if prefix_end < 0 or loader_start <= prefix_end:
             raise RuntimeError("Could not isolate the original promotion bootstrap")
-        patched = data[:prefix_end + len(b"})();")] + b"\n" + data[loader_start:]
+        upright_flag = (
+            b"var r=/iPhone/.test(navigator.userAgent)&&/Instagram/.test(navigator.userAgent)"
+            b"||new URLSearchParams(location.search).has(`upright`);"
+            b"document.body.classList.toggle(`stays`,r);\n"
+        )
+        patched = data[:prefix_end + len(b"})();")] + b"\n" + upright_flag + data[loader_start:]
         if re.search(rb"dhoom|welcome|needs", patched, flags=re.IGNORECASE):
             raise RuntimeError("Promotion/bootstrap references remain in the entry module")
         return patched
