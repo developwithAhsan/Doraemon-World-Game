@@ -8,24 +8,12 @@
     "sha256": "0069ded542dc5e3ccc75999dff08a675c31a4969218b5580d6d75960d98495cc"
   },
   {
-    "path": "assets/dhoom-CBdN2aKE.mp4",
-    "sha256": "fbd5c69c9a9b883832bc8f5902191bace6fd0cacc122f07c740e89cbf776536e"
-  },
-  {
-    "path": "assets/dhoom-DWxwf130.webp",
-    "sha256": "5f01906676f8a71eac8a6a07ce5d9ab1f3ed45283008a70703bdc24d097a796b"
-  },
-  {
-    "path": "assets/dhoom-logo-B1YyB5Am.webp",
-    "sha256": "c32f407fae7d85600453863730fef927e206210fd5edfc30b5a07e7b52b0aab9"
-  },
-  {
     "path": "assets/index-CzzkaH8n.css",
     "sha256": "e4bbb4be78971e8f2e2951f78e455eebb9adcf21d86c3d03c21625c71a56182f"
   },
   {
     "path": "assets/index-GTq6tbz0.js",
-    "sha256": "cad503d95da57a818a5c37a7193b6d4c84f2853cebad8983da5f26289fa02c36"
+    "sha256": "12fc6e6cabb7b9f27666cd07122c0b266eb238f9c7e652cd7ac663385c5e3e61"
   },
   {
     "path": "assets/lighting-ChfWlClp.js",
@@ -101,7 +89,7 @@
   },
   {
     "path": "index.html",
-    "sha256": "6622e2d8b538bae3a9336fb40f3a73e17c7a2262b16391f43ec4ca8b56775cff"
+    "sha256": "542b6f27e42fde289daf5c0c41e1f9621aa34dd583b5f0c621954d1f5436f879"
   },
   {
     "path": "look/_paper.webp",
