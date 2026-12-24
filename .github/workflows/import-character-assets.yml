@@ -9,8 +9,6 @@ on:
       - "character-assets-part-2.zip"
       - "character-assets-part-3.zip"
       - "character-assets-part-4.zip"
-      - ".github/workflows/import-character-assets.yml"
-      - "tools/import-character-assets.py"
   workflow_dispatch:
 
 permissions:
