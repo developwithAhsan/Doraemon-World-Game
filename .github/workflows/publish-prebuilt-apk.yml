@@ -1,0 +1,57 @@
+name: Publish verified Kusabue Android APK
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-prebuilt-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    name: Publish existing verified APK as a direct download
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the verified APK from the successful build
+        uses: actions/download-artifact@v4
+        with:
+          name: Kusabue-3D-Android-APK
+          path: ./apk
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 51603976025
+
+      - name: Verify and prepare the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_PATH="$(find ./apk -type f -name '*.apk' -print -quit)"
+          if [[ -z "$APK_PATH" ]]; then
+            echo "No APK was found in the downloaded verified artifact."
+            find ./apk -maxdepth 3 -type f -print || true
+            exit 1
+          fi
+          cp "$APK_PATH" Kusabue-3D.apk
+          test -s Kusabue-3D.apk
+          unzip -t Kusabue-3D.apk
+          echo "APK_SIZE_BYTES=$(stat -c%s Kusabue-3D.apk)" >> "$GITHUB_ENV"
+          sha256sum Kusabue-3D.apk
+
+      - name: Publish direct APK download on GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: kusabue-android-v1.0.0
+          name: Kusabue 3D Android v1.0.0
+          target_commitish: ${{ github.sha }}
+          body: |
+            Installable Kusabue 3D Android APK.
+
+            This is the verified APK from the successful Android build. It contains the local mobile world assets, textures, rendering libraries and game runtime. It does not require downloading the initial world files at first launch.
+
+            APK size: ${{ env.APK_SIZE_BYTES }} bytes.
+          files: Kusabue-3D.apk
+          fail_on_unmatched_files: true
+          make_latest: true
