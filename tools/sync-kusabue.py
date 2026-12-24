@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror and verify the exact Kusabue static bundle from its permitted public origin."""
+"""Mirror and verify the Kusabue static bundle, then apply the small local UI patches."""
 from __future__ import annotations
 
 import hashlib
@@ -16,8 +16,7 @@ MANIFEST_PATH = ROOT / "sync-manifest.json"
 BASE_URL = "https://sudofish.com/demos/kusabue/"
 USER_AGENT = "Mozilla/5.0 (compatible; KusabueSiteMirror/1.0; +https://github.com/developwithAhsan/Doraemon-World-Game)"
 
-# The fixed bundle includes the complete half-resolution atlas. Also remove the
-# promotional cricket overlay from the original page and start directly at the game menu.
+# The supplied export contains the complete half-resolution texture atlas.
 LOAD_PATCH_FROM = b"c=n===`low`||n===`medium`||j()<4096?`half`:`full`"
 LOAD_PATCH_TO = b"c=`half`"
 LOAD_FILE = "assets/load-DMmFriFw.js"
@@ -28,6 +27,7 @@ ENTRY_FILE = "assets/index-GTq6tbz0.js"
 def apply_android_ui(path: str, data: bytes) -> bytes:
     if path == INDEX_FILE:
         text = data.decode("utf-8")
+
         def remove_between(source: str, start_marker: str, end_marker: str) -> str:
             start = source.find(start_marker)
             end = source.find(end_marker, start)
@@ -37,20 +37,23 @@ def apply_android_ui(path: str, data: bytes) -> bytes:
 
         text = remove_between(text, "<!-- the welcome popup", "<!-- then, on iPhones")
         text = remove_between(text, "<!-- then, on iPhones", "<!-- start screen -->")
-        text, count = re.subn(r'\\s*<a class="dhoom"[\\s\\S]*?</a>\\s*', "\\n", text, count=1)
+        text, count = re.subn(r'\s*<a class="dhoom"[\s\S]*?</a>\s*', "\n", text, count=1)
         if count != 1:
             raise RuntimeError("Expected exactly one cricket promotion in the pause menu")
+
         old_help = "<div><dt>Left thumb</dt><dd>Walk. Push far to run</dd></div><div><dt>Right thumb</dt><dd>Drag to look</dd></div>"
         new_help = "<div><dt>Left thumb</dt><dd>Virtual joystick · push farther to run</dd></div><div><dt>Right thumb</dt><dd>Drag anywhere on the right side to look</dd></div>"
         if old_help not in text:
             raise RuntimeError("Touch control help text did not match the expected source")
         text = text.replace(old_help, new_help, 1)
+
         old_css = '<link rel="stylesheet" crossorigin href="./assets/index-CzzkaH8n.css">'
-        new_css = old_css + '\\n  <link rel="stylesheet" crossorigin href="./assets/android-touch-ui.css">'
+        new_css = old_css + '\n  <link rel="stylesheet" crossorigin href="./assets/android-touch-ui.css">'
         if old_css not in text:
             raise RuntimeError("Base stylesheet link not found")
         text = text.replace(old_css, new_css, 1)
-        if re.search(r'dhoom|cricket', text, flags=re.IGNORECASE):
+
+        if re.search(r"dhoom|cricket", text, flags=re.IGNORECASE):
             raise RuntimeError("Cricket promotion markup remains after cleanup")
         return text.encode("utf-8")
 
@@ -61,8 +64,8 @@ def apply_android_ui(path: str, data: bytes) -> bytes:
         loader_start = data.find(loader)
         if prefix_end < 0 or loader_start <= prefix_end:
             raise RuntimeError("Could not isolate the original promotion bootstrap")
-        patched = data[:prefix_end + len(b"})();")] + b"\\n" + data[loader_start:]
-        if re.search(rb'dhoom|welcome|needs', patched, flags=re.IGNORECASE):
+        patched = data[:prefix_end + len(b"})();")] + b"\n" + data[loader_start:]
+        if re.search(rb"dhoom|welcome|needs", patched, flags=re.IGNORECASE):
             raise RuntimeError("Promotion/bootstrap references remain in the entry module")
         return patched
 
@@ -116,7 +119,8 @@ def main() -> int:
                 )
             data = data.replace(LOAD_PATCH_FROM, LOAD_PATCH_TO, 1)
 
-        data = apply_android_ui(relative.as_posix(), data)\n\n        actual_sha = hashlib.sha256(data).hexdigest()
+        data = apply_android_ui(relative.as_posix(), data)
+        actual_sha = hashlib.sha256(data).hexdigest()
         expected_sha = item["sha256"]
         if actual_sha != expected_sha:
             raise RuntimeError(
