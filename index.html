@@ -24,6 +24,7 @@
   <script type="module" crossorigin src="./assets/index-GTq6tbz0.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/start-_qsSSzM4.js">
   <link rel="stylesheet" crossorigin href="./assets/index-CzzkaH8n.css">
+  <link rel="stylesheet" crossorigin href="./assets/android-touch-ui.css">
 </head>
 <body data-state="title" data-tod="morning">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -42,25 +43,6 @@
 
 <div id="stage"></div>
 <div id="fade" aria-hidden="true"></div>
-
-<!-- the welcome popup, once per visit, over everything (src/game/welcome.js) -->
-<div id="welcome" class="screen" role="dialog" aria-modal="true" aria-labelledby="wel-h" aria-describedby="wel-p"><div class="wel" tabindex="-1"><div class="wel-in">
-  <header class="wel-town"><img src="./assets/town-D8eZDvb7.webp" fetchpriority="high" width="1800" height="774" alt=""><h1 id="wel-h">Welcome to Kusabue</h1><p id="wel-p">Your dream town</p></header>
-  <section class="wel-dhoom" aria-label="Dhoom Cricket">
-    <div class="phone"><div class="loop"><img src="./assets/dhoom-DWxwf130.webp" width="1280" height="592" alt="Dhoom Cricket on a phone: a cartoon batter needs 3 runs off the last ball"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-    <div class="wel-say"><img src="./assets/dhoom-logo-B1YyB5Am.webp" width="960" height="688" alt="Dhoom Cricket"><p>Cartoon cricket with <span>last-ball</span> drama! Out now on Android, iPhone and iPad.</p><a class="wel-go" href="https://sudofish.com/linkto/dhoom-cricket?src=kusabue" target="_blank" rel="noopener">Get the game</a></div>
-  </section></div>
-  <div class="wel-line"><span>Psst, I made a cricket game too!</span></div>
-  <button class="wel-x" aria-label="Close and go to the town"><svg><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</div></div>
-
-<!-- then, on iPhones (no fullscreen there; in Instagram, where the page never turns, the way to the wide view) and in Firefox on Android (welcome.js too) -->
-<div id="needs" class="screen scrim" role="alertdialog" aria-modal="true" aria-labelledby="needs-h" aria-describedby="needs-p" hidden><div class="panel box">
-  <button class="wel-x wide" aria-label="Close and play upright"><svg><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <b class="bang" aria-hidden="true">!</b><svg class="wide side" aria-hidden="true"><use href="#i-turn"/></svg><h2 id="needs-h"><span class="other">Kusabue needs Chrome</span><span class="ios">No fullscreen on <i>iPhone</i></span><span class="wide">Kusabue is best seen wide</span></h2>
-  <p id="needs-p"><span class="other">It doesn't work properly in <i>this browser</i> on phones yet. Please open this page in Chrome.</span><span class="ios"><i>iPhone</i> doesn't let this page go fullscreen. The rest of the game works fine.</span><span class="wide">Instagram keeps this page upright. For the wide view, tap <b>⋯</b> and open it in Safari, then turn your phone.</span></p>
-  <button class="btn pri"><span class="other">Continue anyway</span><span class="ios">Continue</span><span class="wide">Play upright here</span></button>
-</div></div>
 
 <!-- start screen -->
 <main id="title" class="screen">
@@ -126,8 +108,7 @@
 <div id="pause" class="screen scrim" role="dialog" aria-modal="true" aria-labelledby="pause-h" hidden>
   <div class="panel box">
     <div class="head"><h2 id="pause-h">Paused</h2>
-      <a class="dhoom" data-act="dhoom" href="https://sudofish.com/linkto/dhoom-cricket?src=kusabue" target="_blank" rel="noopener"><img src="./assets/dhoom-logo-B1YyB5Am.webp" loading="lazy" width="960" height="688" alt="Dhoom Cricket"><span><b>I made a cricket game too!</b><small>On Android, iPhone and iPad</small></span><i>Get the game</i></a>
-      <button class="x" data-act="close" aria-label="Close">×</button></div>
+<button class="x" data-act="close" aria-label="Close">×</button></div>
     <button class="btn pri" id="resume" data-act="resume">Resume</button>
     <div class="cols">
       <div><p class="lab" id="tod-lab2">Time of day</p><div class="seg tod" role="radiogroup" aria-labelledby="tod-lab2"></div></div>
@@ -159,7 +140,7 @@
       <div><dt><kbd>N</kbd></dt><dd>Sound on or off</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Menu, and frees the mouse</dd></div>
     </dl>
     <dl class="keys-list touch-only">
-      <div><dt>Left thumb</dt><dd>Walk. Push far to run</dd></div><div><dt>Right thumb</dt><dd>Drag to look</dd></div>
+      <div><dt>Left thumb</dt><dd>Virtual joystick · push farther to run</dd></div><div><dt>Right thumb</dt><dd>Drag anywhere on the right side to look</dd></div>
       <div><dt>Run, Jump</dt><dd>Bottom corner</dd></div><div><dt>Minimap</dt><dd>Tap for map, waypoints, fast travel</dd></div>
     </dl>
     <p class="about"><b>About Kusabue.</b> A free walk through a made-up Japanese town, inspired by the suburb in the Doraemon cartoon: narrow lanes and block walls, an empty lot with concrete pipes, a school, a shopping street, a railway station, a shrine and the hill behind the school. There are 22 places to find. A fan's work, not connected with the makers of Doraemon.</p>
