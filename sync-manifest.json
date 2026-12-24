@@ -1,0 +1,458 @@
+[
+  {
+    "path": "assets/atmosphere-B6fk0cTo.js",
+    "sha256": "fd7be5631f8ea4efe33c72174c9f02088b9b802506c22cf0ddbd467b7457cc0f"
+  },
+  {
+    "path": "assets/backdrop-iAoJkOl7.js",
+    "sha256": "0069ded542dc5e3ccc75999dff08a675c31a4969218b5580d6d75960d98495cc"
+  },
+  {
+    "path": "assets/dhoom-CBdN2aKE.mp4",
+    "sha256": "fbd5c69c9a9b883832bc8f5902191bace6fd0cacc122f07c740e89cbf776536e"
+  },
+  {
+    "path": "assets/dhoom-DWxwf130.webp",
+    "sha256": "5f01906676f8a71eac8a6a07ce5d9ab1f3ed45283008a70703bdc24d097a796b"
+  },
+  {
+    "path": "assets/dhoom-logo-B1YyB5Am.webp",
+    "sha256": "c32f407fae7d85600453863730fef927e206210fd5edfc30b5a07e7b52b0aab9"
+  },
+  {
+    "path": "assets/index-CzzkaH8n.css",
+    "sha256": "e4bbb4be78971e8f2e2951f78e455eebb9adcf21d86c3d03c21625c71a56182f"
+  },
+  {
+    "path": "assets/index-GTq6tbz0.js",
+    "sha256": "cad503d95da57a818a5c37a7193b6d4c84f2853cebad8983da5f26289fa02c36"
+  },
+  {
+    "path": "assets/lighting-ChfWlClp.js",
+    "sha256": "e6badea6306b33621e8fd5607242853aaa1cb6de88ca205d9ec5be254778e849"
+  },
+  {
+    "path": "assets/load-DMmFriFw.js",
+    "sha256": "20faa459e10bef4d54dcf17944df8ed23da5772a7575915dc31cdf9206bd06e3"
+  },
+  {
+    "path": "assets/m-plus-rounded-1c-japanese-800-BdPXylj-.woff2",
+    "sha256": "e684b1bc898ee2b28fb1f245b4ecb91cae03d3d49f6512e98b7d4a2749215061"
+  },
+  {
+    "path": "assets/m-plus-rounded-1c-latin-800-DbFc8b2i.woff2",
+    "sha256": "a2db73da6079ad49a605a66ca0e8128d4c1b328a243546a40d49e240fe829e6e"
+  },
+  {
+    "path": "assets/main-BNL4QGKe.js",
+    "sha256": "d91eb6a9a9ab425494e9e2f1ef8cb944235fc77583081b2d06f41005412ea21d"
+  },
+  {
+    "path": "assets/noto-sans-jp-japanese-500-C75mZ0JB.woff2",
+    "sha256": "27d22e320ca4fe80916aa00bbb42d4280628f38768680e93cbb3e711a30927a2"
+  },
+  {
+    "path": "assets/noto-sans-jp-japanese-700-BR3pk0nF.woff2",
+    "sha256": "be0f6407c29463b4f00e2ed3c1fd3bc904ab8fc2a67901519c9e586674937c17"
+  },
+  {
+    "path": "assets/noto-sans-jp-latin-500-DG6YxkYr.woff2",
+    "sha256": "57020ef2f0cf5dd08f6abbde9935d95ecde933774052d1b21aeae60f01e24b02"
+  },
+  {
+    "path": "assets/noto-sans-jp-latin-700-C-skF0kl.woff2",
+    "sha256": "8d5376ae081f10abf731e5c01143adac1bde6f4bad2bf461ca16b6cc842145ba"
+  },
+  {
+    "path": "assets/post-CL2MsAtG.js",
+    "sha256": "b037c78e3401a479e1e2d0d29dcf53f61d4ada372cfc36674ebd6f9c728cb0d1"
+  },
+  {
+    "path": "assets/sky-CZ0Jpahv.js",
+    "sha256": "9dfdca352f6f20f7c54b578859af88c9c5c14a94f44d5ca9954a3f63e9667639"
+  },
+  {
+    "path": "assets/sound-BDpvDovR.js",
+    "sha256": "25c4e7050091e9e1d496f8133c2a57c8bc6299cbd159b184aa4beb0fe5961fbb"
+  },
+  {
+    "path": "assets/start-_qsSSzM4.js",
+    "sha256": "7599f884612fbff372d3d7166e104376e4cc5b7f9b4266e1c4802cd689c4e4c0"
+  },
+  {
+    "path": "assets/three.core-nzBcWmRc.js",
+    "sha256": "f0abdba6dbec51ce9a3056b77e49c3489063eccaaec4ce63e5fc00fab97256cd"
+  },
+  {
+    "path": "assets/three.nodes-D5-4evdG.js",
+    "sha256": "dafa6087acd61177f772f471d272b1a70d22b93b8a1c7d52af6e067d09c472ab"
+  },
+  {
+    "path": "assets/three.webgpu-C1-sfD6i.js",
+    "sha256": "9f913e4cfc0625920dbc93a8c77e880081ec7a9060fa5be5a6910626d47e3c44"
+  },
+  {
+    "path": "assets/town-D8eZDvb7.webp",
+    "sha256": "2c2b2e5875b44d580aee9206dfc5804a0abc6838dbdc21b8c0b674c657d485d3"
+  },
+  {
+    "path": "assets/worker-c6U-0geP.js",
+    "sha256": "885a47b701e1fb0fb63d31ccbaa55ea9dad061de1934151c34ccea4a6cfcd10f"
+  },
+  {
+    "path": "index.html",
+    "sha256": "6622e2d8b538bae3a9336fb40f3a73e17c7a2262b16391f43ec4ca8b56775cff"
+  },
+  {
+    "path": "look/_paper.webp",
+    "sha256": "80b332cb1371846667b6e147e85cfe4f8f0d40715288b5dff2b7209957c6d71c"
+  },
+  {
+    "path": "look/_wash.webp",
+    "sha256": "faef9af895334f60e4efffb32213993136a53df89513e882f09a5914293df434"
+  },
+  {
+    "path": "look/small/asphalt.webp",
+    "sha256": "7d8d1da914b553f3cd35431e1a89eb41c0cab57e3198feb462340ac6c1943fb0"
+  },
+  {
+    "path": "look/small/awning.webp",
+    "sha256": "732c325252b3deb031020ef18caaa049187493ee6314675bd55ed3d0d9a55350"
+  },
+  {
+    "path": "look/small/bark.webp",
+    "sha256": "00050d1de64d4aa4254bcf5f5a037a4742a80560672b0e8738c6152b7960561c"
+  },
+  {
+    "path": "look/small/block.webp",
+    "sha256": "9a4c87e3ef5a4750534094113fb1269d1a5e4d50865af58dc6ee3919d28738f4"
+  },
+  {
+    "path": "look/small/block_big.webp",
+    "sha256": "d1a4208152cfc7e79cb9dda205a7c78cbb133727b515d3ab4d5038e8c30c5c03"
+  },
+  {
+    "path": "look/small/block_offset.webp",
+    "sha256": "8e740d94b46a119545ede55fa1c979197ae1774f05a56d7e77c382d3077632fb"
+  },
+  {
+    "path": "look/small/boards_h.webp",
+    "sha256": "eeb254c2583ff1a001b92261e75bf9796c275ac6e52c8574102ca2df49a3f29a"
+  },
+  {
+    "path": "look/small/boards_v.webp",
+    "sha256": "dabd404e1f2f1f1013ab549557e0d69fecd33b51f288f4151ab9d330353b7847"
+  },
+  {
+    "path": "look/small/brick.webp",
+    "sha256": "f41620ff829528b14e44ea893edd823d3ba712e0207062ef6a953c17ae017698"
+  },
+  {
+    "path": "look/small/chainlink.webp",
+    "sha256": "d002de2ed38408ef97510cc83685551e81b84b77ed94ab7fafd9c8dd7c184e53"
+  },
+  {
+    "path": "look/small/concrete.webp",
+    "sha256": "204908094b2f1d64dd95530c0d22ef7720bc107e6b64778897b356562991e693"
+  },
+  {
+    "path": "look/small/concrete_panel.webp",
+    "sha256": "a19f82ad03a69041d1ed3fea8ce6ff72ab0ebaac5bcbd69f92d56aa7480fd426"
+  },
+  {
+    "path": "look/small/corrugated.webp",
+    "sha256": "98fc239a28993656cc254e4bf57a8cc9fa668fda0977e5883e4cf1afc0849750"
+  },
+  {
+    "path": "look/small/crazy.webp",
+    "sha256": "e8f47fb4848a56c58bb0d7d4650148bfc0b6f93454fa66b1bcad986e8d9b29de"
+  },
+  {
+    "path": "look/small/dark.webp",
+    "sha256": "0065d7510d09b3d97949aa1d80e743ecc5300017813004477c6ff50f0a5ab07c"
+  },
+  {
+    "path": "look/small/earth.webp",
+    "sha256": "99f2d6a2a9902579496f62ffcf853ab978f53d7fc2562e25af53dd9f912c13ed"
+  },
+  {
+    "path": "look/small/glass.webp",
+    "sha256": "3d28f77fdcd90f3f90e2dcedcd7abc0e185703944c9fc7aeccc0b1fec7635df6"
+  },
+  {
+    "path": "look/small/grass.webp",
+    "sha256": "bf4b273e706c627371be43fcafaaf32ffdc83e55d98006ff4c44e6e3c866fd1d"
+  },
+  {
+    "path": "look/small/gravel.webp",
+    "sha256": "1e16dfeb046445aedfc3ccfb68656f61d93ddc2d53d81048cf9f9701dcd8d40f"
+  },
+  {
+    "path": "look/small/hedge.webp",
+    "sha256": "921d0e4c5b7b08af4a0990d98a820612a4f39a6ecc45735f8b04fdb54f8895bf"
+  },
+  {
+    "path": "look/small/hoop.webp",
+    "sha256": "2e87541cab0f2a6c29eb4905a0bb82c070ba0049ee3ce0e04bd8b6f75d436b6e"
+  },
+  {
+    "path": "look/small/lane.webp",
+    "sha256": "88ba1e981164e262e7613bc95e1ce9f9effbab2f9d48e7d5291a06399f612b28"
+  },
+  {
+    "path": "look/small/lattice.webp",
+    "sha256": "555de469a46c3de8ca32305f1c27dbba1d21da2ea8acdd8f6063d188483c9d5d"
+  },
+  {
+    "path": "look/small/manhole.webp",
+    "sha256": "54dc46b1b6530783f72a487d21c860e88ef0f5caf525b001132c0f1e8d3dc824"
+  },
+  {
+    "path": "look/small/metal.webp",
+    "sha256": "3d12100e00ed98c786e25cfa22bdca915ed29dcdaa93b1b6c3f52700ed7642d2"
+  },
+  {
+    "path": "look/small/mosaic.webp",
+    "sha256": "efb3bdb2c59648a935dc81df8ee32c834ddfb99b624be10b354630a1fb124931"
+  },
+  {
+    "path": "look/small/pierced.webp",
+    "sha256": "665031e90c787e65b1b2c3d4243dcaeb5b54eccd22b7fc0e19d7e082cb30df0c"
+  },
+  {
+    "path": "look/small/planks.webp",
+    "sha256": "cfe02023842803da1b439adcdb5da50e1945085e9bb308b26b01be94229eb307"
+  },
+  {
+    "path": "look/small/render.webp",
+    "sha256": "026ca4aeb980f9404d4144492e0302821fab71045a3fd88de79ef38c8a2d8667"
+  },
+  {
+    "path": "look/small/render_stained.webp",
+    "sha256": "571fac5efdccd421da6a40dcd3d69a180a0fc665f426eb26db6a3104b8ca3292"
+  },
+  {
+    "path": "look/small/roof_flat_tile.webp",
+    "sha256": "f159db17d8f80020326e2ab24aaf31374667e8186404f034ec6c9dfa90446a09"
+  },
+  {
+    "path": "look/small/roof_metal.webp",
+    "sha256": "91a523fe6a447a856e98daeeecf88c5a87cfa4c1d7c9703a1d86b97d0c571f53"
+  },
+  {
+    "path": "look/small/roof_tile.webp",
+    "sha256": "b3826694dc0c5032e6464a9a913dbe07d3247cd343df8d78abab385a81c9a1f8"
+  },
+  {
+    "path": "look/small/rubble.webp",
+    "sha256": "b57b5e785733c1632265c51c34d5780bb6cfbab3672ef86e483e95d99eb422aa"
+  },
+  {
+    "path": "look/small/rust.webp",
+    "sha256": "a1ed23eab421dab66e1d6cf02c3d8aaedb44c8e3d7fa01dee81b67b32412f147"
+  },
+  {
+    "path": "look/small/sand.webp",
+    "sha256": "6304ea07480f52a7aa08112665557a13d329521561432169b6ce6c249824905a"
+  },
+  {
+    "path": "look/small/shoji.webp",
+    "sha256": "ac0de55b07c3a7666639e28788ff0e849dac7efb12aff0474cfb9735e965afdb"
+  },
+  {
+    "path": "look/small/soil.webp",
+    "sha256": "efb4978070c362ff3d72a5ddf8460d8f6717d3b6a3a8105cf04eb7adc43edeaa"
+  },
+  {
+    "path": "look/small/stone.webp",
+    "sha256": "df4506e53d730615f18c8752846b9ec0876cd8711048fd99d896ac69c30524bf"
+  },
+  {
+    "path": "look/small/tatami.webp",
+    "sha256": "a327d9a52b3c45476bd94620947b8b997b2a331913993443f3b3a5232e81dfcf"
+  },
+  {
+    "path": "look/small/timber.webp",
+    "sha256": "1e22916bd149b6b02f754796a730a75845b4ee741571bff7a85906b303d79611"
+  },
+  {
+    "path": "look/small/water.webp",
+    "sha256": "479f5e1f0b1e5b50cb9418b70a1acf1a8c67335451fcc83391abcb38a4449e4d"
+  },
+  {
+    "path": "look/tex.json",
+    "sha256": "71a6dcba9f888e8e4cb09c4c2f6a8916e2382916c05168c04fc181a47a944b3f"
+  },
+  {
+    "path": "town/geo-6a3bf605.json",
+    "sha256": "44a4e54fe472a660ecc554581a33cdbcd6e1998611c69c11535bdc04e52f9382"
+  },
+  {
+    "path": "town/ground-9c887a2b.webp",
+    "sha256": "5c9ed4f88e0e0c99e46bbcb48362e733dae696f440e5b2fcedf22903687c0014"
+  },
+  {
+    "path": "town/half-avg-morning-0-eed6d957.webp",
+    "sha256": "a1a0c79af353a8eb3fec29f4799c3e32411ebdc0e34f0195e6787fff2f6c3b84"
+  },
+  {
+    "path": "town/half-avg-morning-1-f21341fe.webp",
+    "sha256": "7d9a30686bafea2db51968de304ff9bac5780a74e0ea72713e0eb93dcabecb99"
+  },
+  {
+    "path": "town/half-avg-morning-2-81a5b71d.webp",
+    "sha256": "15cd547a55b0d96450815fd101bc369ddea1ff4053efa2b45219255caafd826c"
+  },
+  {
+    "path": "town/half-avg-morning-3-90442f38.webp",
+    "sha256": "7eb3a628943440f0cb257f456cdcc303f8d7b63263b6d285a89da098bbca24a2"
+  },
+  {
+    "path": "town/half-avg-night-0-7d07010a.webp",
+    "sha256": "695b311bcb0d22d73f9dfc7c83ffdd143f3ea55c999bc418fa781d0c25f334d3"
+  },
+  {
+    "path": "town/half-avg-night-1-5ce0bb40.webp",
+    "sha256": "cbb7390d76c435f4057acc52a7540867ba91508aaad95529b531b938ad422d8c"
+  },
+  {
+    "path": "town/half-avg-night-2-ef94c378.webp",
+    "sha256": "b84748b9dbd7dfd4ee6842b82cc7cd5c53a7de7ae8a12d84fe5d0dc8d9d71234"
+  },
+  {
+    "path": "town/half-avg-night-3-ade89df4.webp",
+    "sha256": "08473731f941b55913305ea98223f5f70216a3ffef08f5a5b55306242eb9bfcf"
+  },
+  {
+    "path": "town/half-avg-sunset-0-91019071.webp",
+    "sha256": "617fd50d15eb38cdb0700efc8b4a234e45e183ffd0b6b1b4709a170bf54251b6"
+  },
+  {
+    "path": "town/half-avg-sunset-1-13796011.webp",
+    "sha256": "d143ae58b769e783e2b8d8500610106e34f3657a61866b5dc863fd5a40fef6d2"
+  },
+  {
+    "path": "town/half-avg-sunset-2-f338f352.webp",
+    "sha256": "cdb55d26990d18b18c78ac8d71a6ab597893e516fbeb0b6d73aacbd76d4ea357"
+  },
+  {
+    "path": "town/half-avg-sunset-3-176d6884.webp",
+    "sha256": "335326d3eacd0642e988b755cefdfb6ccb69f970d443b2a68795ac4ce7630b4a"
+  },
+  {
+    "path": "town/half-ind-morning-0-26458397.webp",
+    "sha256": "faec78255ac19003a1a85f4089f11ef3c153cd966d110467ba7e1c6b9167adeb"
+  },
+  {
+    "path": "town/half-ind-morning-1-c5d8e0de.webp",
+    "sha256": "774d0fcd8241718fbc9e598cb5fcdbcb01c46b1585f2108a8a11246036f00f66"
+  },
+  {
+    "path": "town/half-ind-morning-2-56f0059a.webp",
+    "sha256": "03b0c2404dface10742d610720af28a79c9587273f66a28d75c8d4504c33e240"
+  },
+  {
+    "path": "town/half-ind-morning-3-5075a7c1.webp",
+    "sha256": "9f4fb0e5502b83e664a50f52a827c689799786039826f1064ce4c5fa46aeb809"
+  },
+  {
+    "path": "town/half-ind-night-0-9f9a5182.webp",
+    "sha256": "a639b85108eb0c2b1ee678e22370802943a318b9ab868ff51ac37720b257653c"
+  },
+  {
+    "path": "town/half-ind-night-1-e30e364d.webp",
+    "sha256": "3ebf50e387c0b0ad3d627f861e3873eda252f16bdc865725f731c3ffdc584aca"
+  },
+  {
+    "path": "town/half-ind-night-2-004b2640.webp",
+    "sha256": "6844923dc7dab7745b9486d1060e191302d7794db8f2cc79be9303059d01f0bc"
+  },
+  {
+    "path": "town/half-ind-night-3-ce422e46.webp",
+    "sha256": "5396629d88e49253a332adc98a89328d2965928665578e19c04dba5310d52f33"
+  },
+  {
+    "path": "town/half-ind-sunset-0-806c92ab.webp",
+    "sha256": "ff8ce0d05247f2902ae3eab444f9cbf6963a004d0dff8adf5bf11926362209a0"
+  },
+  {
+    "path": "town/half-ind-sunset-1-7c7b8949.webp",
+    "sha256": "bbcacf819cd7cb36f893502fbff3412fea1c4bb44a141765d303c82eda171544"
+  },
+  {
+    "path": "town/half-ind-sunset-2-e3dfc721.webp",
+    "sha256": "bc5d76d4e639e3f0f968f20ee6d10c858fd4983c3633f463eef20ba52d219d84"
+  },
+  {
+    "path": "town/half-ind-sunset-3-afd25b88.webp",
+    "sha256": "d02212bec6bba65ac9fb5cce3e116717e4b27f06141388c2c55a78ef296040e4"
+  },
+  {
+    "path": "town/half-sun-morning-0-58a48608.webp",
+    "sha256": "29ea2c51a24834c7c3fd2818df3b132cb5ef64c91f1d00b5436b477c51852078"
+  },
+  {
+    "path": "town/half-sun-morning-1-a3905cc8.webp",
+    "sha256": "9b4f36ff0d91f3f6f1dd894567fe6c5bedcab084bbad8f9af5ef1ab67a3e07c8"
+  },
+  {
+    "path": "town/half-sun-morning-2-50a05e4e.webp",
+    "sha256": "9d714c05e907aef7cecc6b3b64919b4cd3cab42d99b44d9fc56cf94b721504f3"
+  },
+  {
+    "path": "town/half-sun-morning-3-433b2b77.webp",
+    "sha256": "488c29280cd6baf5b28f4ba4de0f85a7aa1e6cabab34a7e92414c96876d3686a"
+  },
+  {
+    "path": "town/half-sun-night-0-845f4aa3.webp",
+    "sha256": "641effa911780e8552b1e4e421ab837b6cdafe9d6c3a926e687433861f9bb405"
+  },
+  {
+    "path": "town/half-sun-night-1-27340d65.webp",
+    "sha256": "455ef9d999a7bd91694060fca89566108491573a9fa7f71c45a1137780de9eee"
+  },
+  {
+    "path": "town/half-sun-night-2-6035b9c9.webp",
+    "sha256": "0bad49f3477cc69dd7d5031742b3321898f43bc7269b3b487c8cc7215016c6a9"
+  },
+  {
+    "path": "town/half-sun-night-3-1a6413ea.webp",
+    "sha256": "f9c8d02aa6145d240f800d0ecb9a69b779fab0243085996d823de63d94ed34d3"
+  },
+  {
+    "path": "town/half-sun-sunset-0-b4f711ed.webp",
+    "sha256": "06dc48afe165de5ddce90c71a3a2798d102f58b8ef038e21d41e86f7b83262a2"
+  },
+  {
+    "path": "town/half-sun-sunset-1-ce7fd12c.webp",
+    "sha256": "262d3a00da960f32efdfcd1132127560a7dbb591fadbd17486c029fea9943ed6"
+  },
+  {
+    "path": "town/half-sun-sunset-2-8e9a39d2.webp",
+    "sha256": "3dfc3004c4f6e0d68c6cc0e5cc422b371597b5ba8f3ac1a67cc06736e8efce5b"
+  },
+  {
+    "path": "town/half-sun-sunset-3-52d61bf2.webp",
+    "sha256": "5dfc7c08f1f2bf85d6557b55a36a8b9cf49f1d4d40d9b82a214e04c1ff8b70af"
+  },
+  {
+    "path": "town/probes-14c26458.json",
+    "sha256": "db09eabebab31932b7a2c01f87098c4dead03dc8b8db0b9b057aa11cc71a4109"
+  },
+  {
+    "path": "town/sight-ab9891ca.json",
+    "sha256": "52629569d5920871d74486fa65572ddecb23bb6557b4090a2ba018c4d96e1ca4"
+  },
+  {
+    "path": "town/signs-85e35240.webp",
+    "sha256": "36244f2b9262f6fb576396c9452dd7e28d7e5a358d3d9d1bfa77857fdbf83a00"
+  },
+  {
+    "path": "town/town-4.json",
+    "sha256": "f57f15ff0ece0bb33c32c26ed9dd4d241bc7b332ab7026734b55e766e15ce415"
+  },
+  {
+    "path": "town/world-35c180bc.json",
+    "sha256": "5eb22659600bb874269f3b80d506fe266903f008c77a5de002c2e8e3914f3854"
+  }
+]
