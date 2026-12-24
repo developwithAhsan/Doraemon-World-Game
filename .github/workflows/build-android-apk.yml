@@ -1,0 +1,93 @@
+name: Build Kusabue 3D Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Bundle game files and build installable APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout game source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install Capacitor 8
+        run: npm install --no-audit --no-fund
+
+      - name: Bundle all local game files into the app
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p www
+          cp index.html www/
+          cp -R assets town look www/
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const root = path.resolve('www');
+          const manifest = JSON.parse(fs.readFileSync(path.join(root, 'town/town-4.json'), 'utf8'));
+          const missing = [];
+          for (const [key, file] of Object.entries(manifest.files)) {
+            const target = path.join(root, 'town', file.f);
+            if (!fs.existsSync(target)) missing.push(target);
+            else if (fs.statSync(target).size !== file.n) throw new Error('Wrong file size: ' + target);
+          }
+          if (missing.length) throw new Error('Missing game assets:\\n' + missing.join('\\n'));
+          for (const dir of ['assets', 'town', 'look']) {
+            if (!fs.existsSync(path.join(root, dir))) throw new Error('Missing bundled directory: ' + dir);
+          }
+          console.log('Validated ' + Object.keys(manifest.files).length + ' manifest assets inside APK web bundle.');
+          NODE
+          du -sh www
+
+      - name: Generate native Android wrapper
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Build installable debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Verify APK
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          echo "APK_SIZE_BYTES=$(stat -c%s "$APK")" >> "$GITHUB_ENV"
+          unzip -l "$APK" | grep -E 'assets/public/(index.html|town/town-4.json|assets/index-GTq6tbz0.js)' 
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kusabue-3D-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

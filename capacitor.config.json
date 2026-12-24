@@ -1,0 +1,8 @@
+{
+  "appId": "com.ahsan.kusabue3d",
+  "appName": "Kusabue 3D",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
