@@ -1,0 +1,43 @@
+name: Import character model and animations
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "character-assets-part-1.zip"
+      - "character-assets-part-2.zip"
+      - "character-assets-part-3.zip"
+      - "character-assets-part-4.zip"
+      - ".github/workflows/import-character-assets.yml"
+      - "tools/import-character-assets.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-character:
+    name: Verify and extract rigged character assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Verify and extract character bundles
+        run: python3 tools/import-character-assets.py
+
+      - name: Commit extracted character assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- assets/character character-assets-part-1.zip character-assets-part-2.zip character-assets-part-3.zip character-assets-part-4.zip
+          if git diff --cached --quiet; then
+            echo "Character assets already imported."
+            exit 0
+          fi
+          git commit -m "Import verified Mixamo character and animation assets"
+          git push origin HEAD:main
